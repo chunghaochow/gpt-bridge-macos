@@ -14,16 +14,13 @@ func inspect(_ pid: pid_t) -> State {
   let proxy = ep.url
   let env = run("/bin/ps", ["eww", "-p", String(pid), "-o", "command="]).split(separator: " ")
   let ok = env.contains("NODE_USE_ENV_PROXY=1") && env.contains(Substring("HTTPS_PROXY=" + proxy))
-  let helpers = run("/usr/bin/pgrep", ["-x", "Codex \\(Aperitif\\)"]).split(separator: "\n")
-    .compactMap { Int32($0) }.filter { id in
-      var buf = [CChar](repeating: 0, count: 4096)
-      return proc_pidpath(id, &buf, 4096) > 0 && String(cString: buf).hasPrefix(path + "/Contents/")
-    }
+  let helpers = codexProcesses(
+    root: pid, bundle: path, processes: run("/bin/ps", ["-axww", "-o", "pid=,ppid=,comm="]))
   let ids = helpers.map { String($0) }.joined(separator: ",")
   let links =
     ids.isEmpty
     ? "" : run("/usr/sbin/lsof", ["-nP", "-a", "-p", ids, "-iTCP", "-sTCP:ESTABLISHED", "-Fn"])
-  let count = links.split(separator: "\n").filter { $0.hasSuffix("->\(ep.address)") }.count
+  let count = proxySocketCount(links, address: ep.address)
   let available = count > 0 || listening(ep)
   let rows = [
     "启动参数    " + (ok ? "已生效" : (env.isEmpty ? "无法读取" : "未检测到")),

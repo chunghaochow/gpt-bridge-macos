@@ -5,7 +5,7 @@ export CLANG_MODULE_CACHE_PATH="${TMPDIR:-/tmp}/gpt-bridge-modules"
 build="$PWD/.build"
 mkdir -p "$build"
 if [[ "${1:-}" = test ]]; then
-    xcrun swiftc Sources/Proxy.swift Tests/main.swift -o "$build/tests"
+    xcrun swiftc Sources/Proxy.swift Sources/ProxySockets.swift Tests/main.swift -o "$build/tests"
     "$build/tests"
     xcrun swiftc -typecheck Sources/*.swift
     exit 0
