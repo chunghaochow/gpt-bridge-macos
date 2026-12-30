@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.env*
+*.log
+*.dmg
+*.zip
+*.p12
+*.pem
+*.key

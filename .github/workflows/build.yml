@@ -1,0 +1,21 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: Scripts/build.sh test
+      - run: Scripts/build.sh dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GPT-Bridge-universal
+          include-hidden-files: true
+          path: |
+            .build/GPT-Bridge.dmg
+            .build/SHA256.txt
+          if-no-files-found: error
