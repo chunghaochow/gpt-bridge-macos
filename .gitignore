@@ -10,3 +10,4 @@ xcuserdata/
 *.p12
 *.pem
 *.key
+/releases/

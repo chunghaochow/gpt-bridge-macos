@@ -24,29 +24,36 @@ for size in [16, 32, 128, 256, 512] {
     NSColor.white.setFill()
     base.fill()
     NSGraphicsContext.restoreGraphicsState()
-    NSGradient(starting: NSColor(white: 0.95, alpha: 1), ending: .white)!.draw(in: base, angle: 90)
-    let ink = NSColor(srgbRed: 0.12, green: 0.13, blue: 0.19, alpha: 1)
-    let silver = NSColor(srgbRed: 0.42, green: 0.44, blue: 0.53, alpha: 1)
-    func ribbon(_ p: NSBezierPath, _ width: CGFloat) {
-      p.lineCapStyle = .round
-      p.lineJoinStyle = .round
-      p.lineWidth = width
-      ink.setStroke()
-      p.stroke()
-      if pixels >= 48 {
-        NSGraphicsContext.saveGraphicsState()
-        let t = NSAffineTransform()
-        t.translateX(by: 0, yBy: 0.6)
-        t.concat()
-        p.lineWidth = width * 0.57
-        silver.setStroke()
-        p.stroke()
-        NSGraphicsContext.restoreGraphicsState()
+    let graphite = NSColor(srgbRed: 0.095, green: 0.11, blue: 0.15, alpha: 1)
+    let slate = NSColor(srgbRed: 0.27, green: 0.30, blue: 0.36, alpha: 1)
+    let mist = NSColor(srgbRed: 0.90, green: 0.936, blue: 0.982, alpha: 1)
+    NSGradient(starting: mist, ending: .white)!.draw(in: base, angle: 78)
+    func ribbon(
+      _ p: NSBezierPath, _ width: CGFloat, _ top: NSColor = slate, _ bottom: NSColor = graphite
+    ) {
+      let ctx = NSGraphicsContext.current!.cgContext
+      ctx.saveGState()
+      ctx.setLineWidth(width)
+      ctx.setLineCap(.round)
+      ctx.setLineJoin(.round)
+      var pts = [NSPoint](repeating: .zero, count: 3)
+      for i in 0..<p.elementCount {
+        switch p.element(at: i, associatedPoints: &pts) {
+        case .moveTo: ctx.move(to: pts[0])
+        case .lineTo: ctx.addLine(to: pts[0])
+        case .curveTo: ctx.addCurve(to: pts[2], control1: pts[0], control2: pts[1])
+        default: break
+        }
       }
+      ctx.replacePathWithStrokedPath()
+      ctx.clip()
+      NSGradient(starting: bottom, ending: top)!.draw(
+        in: p.bounds.insetBy(dx: -5, dy: -5), angle: 78)
+      ctx.restoreGState()
     }
     // The G rises behind the towers. Leave clear sky between the letter and cable.
     let g = NSBezierPath()
-    g.move(to: NSPoint(x: 65, y: 71))
+    g.move(to: NSPoint(x: 64, y: 72))
     g.line(to: NSPoint(x: 54, y: 77.5))
     g.curve(
       to: NSPoint(x: 46, y: 77.5), controlPoint1: NSPoint(x: 51.5, y: 79),
@@ -67,11 +74,15 @@ for size in [16, 32, 128, 256, 512] {
     g.curve(
       to: NSPoint(x: 67, y: 59), controlPoint1: NSPoint(x: 65.5, y: 53.4),
       controlPoint2: NSPoint(x: 67, y: 56))
-    g.line(to: NSPoint(x: 67, y: 62))
-    g.line(to: NSPoint(x: 51, y: 62))
-    ribbon(g, 7.5)
+    g.line(to: NSPoint(x: 67, y: 61))
+    g.line(to: NSPoint(x: 51, y: 61))
+    let fit = NSAffineTransform()
+    fit.translateX(by: 4, yBy: 6.0)
+    fit.scale(by: 0.92)
+    g.transform(using: fit as AffineTransform)
+    ribbon(g, 6.8)
     let cable = NSBezierPath()
-    cable.move(to: NSPoint(x: 17, y: 35))
+    cable.move(to: NSPoint(x: 19, y: 35))
     cable.curve(
       to: NSPoint(x: 29, y: 47), controlPoint1: NSPoint(x: 21, y: 36),
       controlPoint2: NSPoint(x: 27, y: 43))
@@ -79,17 +90,19 @@ for size in [16, 32, 128, 256, 512] {
       to: NSPoint(x: 71, y: 47), controlPoint1: NSPoint(x: 39, y: 30),
       controlPoint2: NSPoint(x: 61, y: 30))
     cable.curve(
-      to: NSPoint(x: 83, y: 35), controlPoint1: NSPoint(x: 73, y: 43),
+      to: NSPoint(x: 81, y: 35), controlPoint1: NSPoint(x: 73, y: 43),
       controlPoint2: NSPoint(x: 79, y: 36))
-    ribbon(cable, 3.3)
+    let blue = NSColor(srgbRed: 0.22, green: 0.47, blue: 0.72, alpha: 1)
+    ribbon(
+      cable, pixels < 48 ? 4 : 3, blue, NSColor(srgbRed: 0.12, green: 0.32, blue: 0.56, alpha: 1))
     if pixels >= 48 {
       let wires = NSBezierPath()
       for (x, y) in [(36, 40), (43, 36), (50, 34), (57, 36), (64, 40)] {
         wires.move(to: NSPoint(x: x, y: y))
         wires.line(to: NSPoint(x: x, y: 28))
       }
-      ink.setStroke()
-      wires.lineWidth = 1.7
+      blue.setStroke()
+      wires.lineWidth = 1.45
       wires.stroke()
     }
     let deck = NSBezierPath()
@@ -97,9 +110,9 @@ for size in [16, 32, 128, 256, 512] {
       deck.move(to: NSPoint(x: x, y: 21))
       deck.line(to: NSPoint(x: x, y: 51))
     }
-    deck.move(to: NSPoint(x: 18, y: 28))
-    deck.line(to: NSPoint(x: 82, y: 28))
-    ribbon(deck, 5.3)
+    deck.move(to: NSPoint(x: 19, y: 28))
+    deck.line(to: NSPoint(x: 81, y: 28))
+    ribbon(deck, 4.7)
     NSGraphicsContext.restoreGraphicsState()
     let suffix = scale == 2 ? "@2x" : ""
     try canvas.representation(using: .png, properties: [:])!.write(
