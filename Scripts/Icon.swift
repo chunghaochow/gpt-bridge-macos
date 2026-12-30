@@ -51,68 +51,47 @@ for size in [16, 32, 128, 256, 512] {
         in: p.bounds.insetBy(dx: -5, dy: -5), angle: 78)
       ctx.restoreGState()
     }
-    // The G rises behind the towers. Leave clear sky between the letter and cable.
     let g = NSBezierPath()
-    g.move(to: NSPoint(x: 64, y: 72))
-    g.line(to: NSPoint(x: 54, y: 77.5))
-    g.curve(
-      to: NSPoint(x: 46, y: 77.5), controlPoint1: NSPoint(x: 51.5, y: 79),
-      controlPoint2: NSPoint(x: 48.5, y: 79))
-    g.line(to: NSPoint(x: 37, y: 72.3))
-    g.curve(
-      to: NSPoint(x: 33, y: 65.4), controlPoint1: NSPoint(x: 34.5, y: 71),
-      controlPoint2: NSPoint(x: 33, y: 68))
-    g.line(to: NSPoint(x: 33, y: 59))
-    g.curve(
-      to: NSPoint(x: 37, y: 52), controlPoint1: NSPoint(x: 33, y: 56),
-      controlPoint2: NSPoint(x: 34.5, y: 53.4))
-    g.line(to: NSPoint(x: 46, y: 46.8))
-    g.curve(
-      to: NSPoint(x: 54, y: 46.8), controlPoint1: NSPoint(x: 48.5, y: 45.3),
-      controlPoint2: NSPoint(x: 51.5, y: 45.3))
-    g.line(to: NSPoint(x: 63, y: 52))
-    g.curve(
-      to: NSPoint(x: 67, y: 59), controlPoint1: NSPoint(x: 65.5, y: 53.4),
-      controlPoint2: NSPoint(x: 67, y: 56))
-    g.line(to: NSPoint(x: 67, y: 61))
-    g.line(to: NSPoint(x: 51, y: 61))
-    let fit = NSAffineTransform()
-    fit.translateX(by: 4, yBy: 6.0)
-    fit.scale(by: 0.92)
-    g.transform(using: fit as AffineTransform)
-    ribbon(g, 6.8)
-    let cable = NSBezierPath()
-    cable.move(to: NSPoint(x: 19, y: 35))
-    cable.curve(
-      to: NSPoint(x: 29, y: 47), controlPoint1: NSPoint(x: 21, y: 36),
-      controlPoint2: NSPoint(x: 27, y: 43))
-    cable.curve(
-      to: NSPoint(x: 71, y: 47), controlPoint1: NSPoint(x: 39, y: 30),
-      controlPoint2: NSPoint(x: 61, y: 30))
-    cable.curve(
-      to: NSPoint(x: 81, y: 35), controlPoint1: NSPoint(x: 73, y: 43),
-      controlPoint2: NSPoint(x: 79, y: 36))
-    let blue = NSColor(srgbRed: 0.22, green: 0.47, blue: 0.72, alpha: 1)
-    ribbon(
-      cable, pixels < 48 ? 4 : 3, blue, NSColor(srgbRed: 0.12, green: 0.32, blue: 0.56, alpha: 1))
-    if pixels >= 48 {
-      let wires = NSBezierPath()
-      for (x, y) in [(36, 40), (43, 36), (50, 34), (57, 36), (64, 40)] {
-        wires.move(to: NSPoint(x: x, y: y))
-        wires.line(to: NSPoint(x: x, y: 28))
-      }
-      blue.setStroke()
-      wires.lineWidth = 1.45
-      wires.stroke()
+    func line(_ x: CGFloat, _ y: CGFloat) { g.line(to: NSPoint(x: x, y: y)) }
+    func bend(_ x: CGFloat, _ y: CGFloat, _ a: CGFloat, _ b: CGFloat, _ c: CGFloat, _ d: CGFloat) {
+      g.curve(
+        to: NSPoint(x: x, y: y), controlPoint1: NSPoint(x: a, y: b),
+        controlPoint2: NSPoint(x: c, y: d))
     }
-    let deck = NSBezierPath()
-    for x in [29, 71] {
-      deck.move(to: NSPoint(x: x, y: 21))
-      deck.line(to: NSPoint(x: x, y: 51))
+    g.move(to: NSPoint(x: 75, y: 63))
+    bend(69, 70, 74, 66, 72, 68)
+    line(56, 77.5)
+    bend(44, 77.5, 52, 80, 48, 80)
+    line(30, 69.4)
+    bend(24, 59, 26, 67, 24, 64)
+    line(24, 41)
+    bend(30, 30.6, 24, 36, 26, 33)
+    line(44, 22.5)
+    bend(56, 22.5, 48, 20, 52, 20)
+    line(70, 30.6)
+    bend(76, 41, 74, 33, 76, 36)
+    line(76, 51)
+    line(52, 51)
+    ribbon(g, pixels < 32 ? 8 : 5.9)
+    if pixels >= 32 {
+      let fold = NSBezierPath()
+      fold.move(to: NSPoint(x: 65, y: 51))
+      fold.line(to: NSPoint(x: 65, y: 40))
+      fold.line(to: NSPoint(x: 50, y: 31.5))
+      fold.line(to: NSPoint(x: 35, y: 40))
+      fold.line(to: NSPoint(x: 35, y: 57))
+      fold.line(to: NSPoint(x: 50, y: 65.5))
+      fold.line(to: NSPoint(x: 61, y: 59.2))
+      ribbon(fold, 5.4, slate, graphite)
+      let joint = NSBezierPath()
+      joint.move(to: NSPoint(x: 35, y: 57))
+      joint.line(to: NSPoint(x: 35, y: 72.3))
+      joint.move(to: NSPoint(x: 35, y: 40))
+      joint.line(to: NSPoint(x: 27, y: 35))
+      joint.move(to: NSPoint(x: 50, y: 31.5))
+      joint.line(to: NSPoint(x: 60.5, y: 25.4))
+      ribbon(joint, 5.4, graphite, slate)
     }
-    deck.move(to: NSPoint(x: 19, y: 28))
-    deck.line(to: NSPoint(x: 81, y: 28))
-    ribbon(deck, 4.7)
     NSGraphicsContext.restoreGraphicsState()
     let suffix = scale == 2 ? "@2x" : ""
     try canvas.representation(using: .png, properties: [:])!.write(
