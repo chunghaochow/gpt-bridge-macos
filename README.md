@@ -26,7 +26,7 @@ open ".build/GPT Bridge.app"
 
 1. Start your proxy. GPT Bridge looks for Clash Verge Rev's mixed port and falls back to 7897. For a different port, choose **G → 设置…**, disable auto-detection and enter the port. Only 127.0.0.1 is supported.
 2. Launch GPT Bridge. It can start Clash Verge if the port is unavailable. If ChatGPT is already open without the proxy, save your work and click **代理启动ChatGPT**. This requests a normal quit, waits up to 30 seconds and relaunches with the proxy. It never forces a quit.
-3. After quitting ChatGPT, open it through GPT Bridge again. Opening the official app directly skips these launch settings. If replacing GPT Pilot, exit its monitor first. The two apps store preferences separately.
+3. After quitting ChatGPT, open it through GPT Bridge again. Opening the official app directly skips these launch settings.
 
 | Menu bar G | Interpretation |
 | --- | --- |
@@ -45,7 +45,7 @@ We tested the **desktop cloud WebSocket** on one Mac with ChatGPT 26.1218.102019
 | A | No .env or launch flags | Direct TCP to remote port 443 | WebSocket failed before opening |
 | B | Three .env entries below | Direct TCP to remote port 443 | Same failure |
 | C | B plus NODE_USE_ENV_PROXY=1 in .env | Direct TCP to remote port 443 | Same failure |
-| D | No .env, same launch environment as GPT Pilot 3.0 (the predecessor) | 127.0.0.1:7897 | First launch hit ECONNRESET. A separate second launch succeeded, with a 1,100 ms initialization handshake. |
+| D | No .env, proxy variables supplied at app launch | 127.0.0.1:7897 | First launch hit ECONNRESET. A separate second launch succeeded, with a 1,100 ms initialization handshake. |
 
 Group B used these entries in the default Codex home.
 
