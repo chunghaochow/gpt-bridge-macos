@@ -1,0 +1,20 @@
+name: Publish GPT Bridge 3.0.1
+on:
+  push:
+    branches: [packages/v3.0.1]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sha256sum -c GPT-Bridge-3.0.1.sha256
+      - name: Publish verified DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v3.0.1 GPT-Bridge-3.0.1.dmg GPT-Bridge-3.0.1.sha256 \
+            --verify-tag --title 'GPT Bridge 3.0.1' --notes-file README.md
