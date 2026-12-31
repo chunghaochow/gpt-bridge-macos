@@ -2,6 +2,12 @@
 
 # GPT Bridge
 
+> **[⬇ 下载 GPT Bridge 3.0.1 安装包（.dmg）](https://github.com/chunghaochow/gpt-bridge-macos/releases/download/v3.0.1/GPT-Bridge-3.0.1.dmg)**
+>
+> Apple Silicon + Intel · [更新说明](https://github.com/chunghaochow/gpt-bridge-macos/releases/tag/v3.0.1) · [SHA-256](https://github.com/chunghaochow/gpt-bridge-macos/releases/download/v3.0.1/GPT-Bridge-3.0.1.sha256)
+>
+> 本地签名，未经 Apple 公证。
+
 [English](README.md) · **简体中文** · [MIT 许可证](LICENSE)
 
 在 macOS 上为 ChatGPT 单独指定本机代理，并从菜单栏查看 Codex 辅助进程是否实际连接代理。适合浏览器可以使用、桌面端却反复显示「正在重连」的情况。无需开启 TUN 或修改系统代理。

@@ -2,6 +2,12 @@
 
 # GPT Bridge
 
+> **[⬇ Download GPT Bridge 3.0.1 for macOS (.dmg)](https://github.com/chunghaochow/gpt-bridge-macos/releases/download/v3.0.1/GPT-Bridge-3.0.1.dmg)**
+>
+> Apple Silicon + Intel · [Release notes](https://github.com/chunghaochow/gpt-bridge-macos/releases/tag/v3.0.1) · [SHA-256](https://github.com/chunghaochow/gpt-bridge-macos/releases/download/v3.0.1/GPT-Bridge-3.0.1.sha256)
+>
+> Ad-hoc signed, without Apple notarization.
+
 **English** · [简体中文](README.zh-CN.md) · [MIT](LICENSE)
 
 Launch ChatGPT for macOS with a local HTTPS proxy and check whether Codex helpers actually connect to it. Useful when the desktop app keeps reconnecting even though the browser works. No TUN interface or system proxy changes required.
